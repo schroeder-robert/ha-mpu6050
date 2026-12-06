@@ -1,0 +1,16 @@
+{
+  "domain": "mpu6050",
+  "name": "MPU-6050",
+  "codeowners": [
+    "@schroeder-robert"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/schroeder-robert/ha-mpu6050",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/schroeder-robert/ha-mpu6050/issues",
+  "requirements": [
+    "smbus2>=0.4.3"
+  ],
+  "version": "1.0.0"
+}

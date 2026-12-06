@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add MPU-6050",
+        "description": "Select the I2C bus and address of the sensor.",
+        "data": {
+          "bus": "I2C bus",
+          "address": "Address",
+          "name": "Name"
+        },
+        "data_description": {
+          "bus": "On a Raspberry Pi the header pins 3/5 are bus 1.",
+          "address": "0x68 with AD0 low (default), 0x69 with AD0 high."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No sensor answered. Check bus, address and wiring, and that I2C is enabled.",
+      "invalid_bus": "Enter the bus number, e.g. 1.",
+      "unknown": "Unexpected error, see the log for details."
+    },
+    "abort": {
+      "already_configured": "This sensor is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mounting and update interval",
+        "description": "The easiest way to set the offsets: park on level ground and press 'Calibrate as level'. Axis mapping and flipping turn the sensor axes into vehicle axes (X forward, Y left, Z up).",
+        "data": {
+          "update_interval": "Update interval",
+          "roll_offset": "Roll offset",
+          "pitch_offset": "Pitch offset",
+          "yaw_offset": "Yaw offset",
+          "x_axis": "Vehicle axis X uses sensor axis",
+          "x_flip": "Invert vehicle axis X",
+          "y_axis": "Vehicle axis Y uses sensor axis",
+          "y_flip": "Invert vehicle axis Y",
+          "z_axis": "Vehicle axis Z uses sensor axis",
+          "z_flip": "Invert vehicle axis Z"
+        },
+        "data_description": {
+          "update_interval": "Each update averages 10 samples.",
+          "roll_offset": "Rotation of the sensor relative to the vehicle, set by the level calibration.",
+          "pitch_offset": "Rotation of the sensor relative to the vehicle, set by the level calibration.",
+          "yaw_offset": "Rotation around the vertical axis; does not affect the level calibration."
+        }
+      }
+    },
+    "error": {
+      "invalid_mapping": "Every sensor axis must be used exactly once."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tilt_x": {
+        "name": "Tilt X"
+      },
+      "tilt_y": {
+        "name": "Tilt Y"
+      },
+      "force_x": {
+        "name": "Acceleration X"
+      },
+      "force_y": {
+        "name": "Acceleration Y"
+      },
+      "force_z": {
+        "name": "Acceleration Z"
+      },
+      "rotation_x": {
+        "name": "Rotation rate X"
+      },
+      "rotation_y": {
+        "name": "Rotation rate Y"
+      },
+      "rotation_z": {
+        "name": "Rotation rate Z"
+      },
+      "chip_temperature": {
+        "name": "Chip temperature"
+      }
+    },
+    "button": {
+      "calibrate_level": {
+        "name": "Calibrate as level"
+      }
+    }
+  },
+  "exceptions": {
+    "i2c_error": {
+      "message": "I2C communication failed: {error}"
+    }
+  }
+}

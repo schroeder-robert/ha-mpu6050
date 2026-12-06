@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MPU-6050 hinzufügen",
+        "description": "Wähle I2C-Bus und Adresse des Sensors.",
+        "data": {
+          "bus": "I2C-Bus",
+          "address": "Adresse",
+          "name": "Name"
+        },
+        "data_description": {
+          "bus": "Beim Raspberry Pi sind die Header-Pins 3/5 Bus 1.",
+          "address": "0x68 mit AD0 auf Low (Standard), 0x69 mit AD0 auf High."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kein Sensor hat geantwortet. Prüfe Bus, Adresse, Verkabelung und ob I2C aktiviert ist.",
+      "invalid_bus": "Gib die Busnummer ein, z. B. 1.",
+      "unknown": "Unerwarteter Fehler, Details stehen im Log."
+    },
+    "abort": {
+      "already_configured": "Dieser Sensor ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einbaulage und Aktualisierungsintervall",
+        "description": "Am einfachsten setzt du die Offsets so: auf ebenem Boden parken und „Als waagerecht kalibrieren“ drücken. Achsenzuordnung und Invertieren machen aus den Sensorachsen die Fahrzeugachsen (X nach vorn, Y nach links, Z nach oben).",
+        "data": {
+          "update_interval": "Aktualisierungsintervall",
+          "roll_offset": "Roll-Offset",
+          "pitch_offset": "Pitch-Offset",
+          "yaw_offset": "Yaw-Offset",
+          "x_axis": "Fahrzeugachse X nutzt Sensorachse",
+          "x_flip": "Fahrzeugachse X invertieren",
+          "y_axis": "Fahrzeugachse Y nutzt Sensorachse",
+          "y_flip": "Fahrzeugachse Y invertieren",
+          "z_axis": "Fahrzeugachse Z nutzt Sensorachse",
+          "z_flip": "Fahrzeugachse Z invertieren"
+        },
+        "data_description": {
+          "update_interval": "Jede Aktualisierung mittelt 10 Messwerte.",
+          "roll_offset": "Verdrehung des Sensors gegenüber dem Fahrzeug, wird von der Kalibrierung gesetzt.",
+          "pitch_offset": "Verdrehung des Sensors gegenüber dem Fahrzeug, wird von der Kalibrierung gesetzt.",
+          "yaw_offset": "Drehung um die Hochachse; hat keinen Einfluss auf die Waagerecht-Kalibrierung."
+        }
+      }
+    },
+    "error": {
+      "invalid_mapping": "Jede Sensorachse muss genau einmal verwendet werden."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tilt_x": {
+        "name": "Neigung X"
+      },
+      "tilt_y": {
+        "name": "Neigung Y"
+      },
+      "force_x": {
+        "name": "Beschleunigung X"
+      },
+      "force_y": {
+        "name": "Beschleunigung Y"
+      },
+      "force_z": {
+        "name": "Beschleunigung Z"
+      },
+      "rotation_x": {
+        "name": "Drehrate X"
+      },
+      "rotation_y": {
+        "name": "Drehrate Y"
+      },
+      "rotation_z": {
+        "name": "Drehrate Z"
+      },
+      "chip_temperature": {
+        "name": "Chiptemperatur"
+      }
+    },
+    "button": {
+      "calibrate_level": {
+        "name": "Als waagerecht kalibrieren"
+      }
+    }
+  },
+  "exceptions": {
+    "i2c_error": {
+      "message": "I2C-Kommunikation fehlgeschlagen: {error}"
+    }
+  }
+}
